@@ -155,9 +155,43 @@
       color: var(--miss);
       border: 1px solid #f5c6c2;
     }
+    .area-tag.na {
+      background: #f1f2f4;
+      color: #6b7280;
+      border: 1px solid #d8dae0;
+    }
     .area-tag .detail {
       font-size: 11px;
       opacity: 0.8;
+    }
+
+    /* ── 방법론 안내 배너 ── */
+    .method-banner {
+      background: #eef3fc;
+      border: 1px solid #c7d7f5;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 28px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    .method-banner h3 {
+      font-size: 14.5px;
+      color: var(--brand);
+      margin-bottom: 8px;
+    }
+    .method-banner .legend2 {
+      display: flex;
+      gap: 18px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .method-banner .legend2 span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
     }
 
     /* ── 메모 ── */
@@ -211,6 +245,7 @@
     .summary-table td.center { text-align: center; }
     .miss-cell { color: var(--miss); font-size: 12px; }
     .ok-cell { color: var(--ok); font-size: 12px; }
+    .na-cell { color: #6b7280; font-size: 12px; }
     .total-row td {
       background: #eff4ff !important;
       font-weight: 700;
@@ -259,24 +294,41 @@
 <body>
 
 <header>
-  <h1>2026학년도 1학기 평가 계획<br>평가 영역 누락 분석 보고서</h1>
+  <h1>2026학년도 1학기 평가 계획<br>평가 영역 누락 분석 보고서 <span style="font-size:14px; font-weight:400; opacity:0.85;">(재분석)</span></h1>
   <div class="meta">
-    기준: area.md (교과별 평가 영역 기준표) vs 1-1.md ~ 6-1.md (학년별 1학기 평가 계획)<br>
-    사회·과학은 <strong>대영역</strong> 기준으로 분석 &nbsp;|&nbsp; 분석 기준일: 2026-08-21
+    기준: area.md (교과별 평가 영역 기준표) vs 1-1.md ~ 6-1.md (학년별 1학기 평가 계획) vs checklist.hwpx(성취기준·단원 연결표, 학기별 배정 대조)<br>
+    사회·과학은 <strong>대영역</strong> 기준으로 분석 &nbsp;|&nbsp; 분석 기준일: 2026-08-21 &nbsp;|&nbsp; 재분석: 2026-08-21
   </div>
   <div class="legend">
     <span>✅ 포함</span>
     <span>❌ 누락</span>
+    <span>⏭️ 해당없음(2학기 예정)</span>
   </div>
 </header>
 
 <div class="container">
 
+  <div class="method-banner">
+    <h3>📌 재분석 안내 (2026-08-21 checklist.hwpx 대조)</h3>
+    "성취기준·단원 연결표"(교육청 배포 checklist, 1~2·3~4·5~6학년군 국어·수학·사회·도덕·과학)를 학기 단위로 대조한 결과,
+    <strong>1차 보고서의 "누락" 중 상당수는 실제로는 해당 학년의 1학기 교육과정 자체에 그 영역이 배정되어 있지 않은 것</strong>으로 확인됐습니다.
+    예: 3학년 수학 "변화와 관계"는 3학년 전체(3-1·3-2)에 성취기준이 하나도 없고 4학년 1학기부터 시작합니다 — 학교가 빠뜨린 게 아니라 애초에 3학년 교육과정에 없는 영역입니다.
+    같은 원리로 도덕 "사회·공동체와의 관계"·"자연과의 관계", 과학 "과학과 사회", 통합교과 "지금 어떻게·무엇을 하며 살아갈까"는
+    <strong>모든 학년에서 예외 없이 2학기에만 배정</strong>되어 있어, 1학기 평가 계획과 비교하면 항상 "누락"으로 잡히는 구조적 착시였습니다.
+    이런 항목은 ⏭️ <strong>해당없음(2학기 예정)</strong>으로 재분류하고 실제 학교 책임으로 볼 수 있는 항목만 ❌ 누락으로 남겼습니다.
+    (단, 실과·체육·음악·미술·영어는 이 checklist에 학기별 연결표가 없어 대조하지 못했고 1차 결과를 그대로 유지했습니다.)
+    <div class="legend2">
+      <span>✅ 해당 학기에 배정 + 학교가 평가함</span>
+      <span>❌ 해당 학기에 배정돼 있는데 학교 계획엔 없음 (진짜 누락)</span>
+      <span>⏭️ 그 학기엔 원래 배정 자체가 없음 (2학기 예정 또는 다른 학년 전용)</span>
+    </div>
+  </div>
+
   <!-- ======== 1학년 ======== -->
   <div class="grade-section">
     <div class="grade-header">
       <h2>1학년</h2>
-      <span class="grade-badge">누락 7개</span>
+      <span class="grade-badge">누락 1개</span>
     </div>
     <div class="grade-body">
 
@@ -287,8 +339,8 @@
           <span class="area-tag ok">✅ 읽기 <span class="detail">6단원 (7월)</span></span>
           <span class="area-tag ok">✅ 쓰기 <span class="detail">3단원 (5월)</span></span>
           <span class="area-tag miss">❌ 문법</span>
-          <span class="area-tag miss">❌ 문학</span>
-          <span class="area-tag miss">❌ 매체</span>
+          <span class="area-tag na">⏭️ 문학 <span class="detail">1-2부터 배정</span></span>
+          <span class="area-tag na">⏭️ 매체 <span class="detail">1-2부터 배정</span></span>
         </div>
       </div>
 
@@ -297,8 +349,8 @@
         <div class="area-grid">
           <span class="area-tag ok">✅ 수와 연산 <span class="detail">3단원 (6월)</span></span>
           <span class="area-tag ok">✅ 도형과 측정 <span class="detail">2단원 (5월)</span></span>
-          <span class="area-tag miss">❌ 변화와 관계</span>
-          <span class="area-tag miss">❌ 자료와 가능성</span>
+          <span class="area-tag na">⏭️ 변화와 관계 <span class="detail">1-2부터 배정</span></span>
+          <span class="area-tag na">⏭️ 자료와 가능성 <span class="detail">1학년엔 없음(2학년 전용)</span></span>
         </div>
       </div>
 
@@ -307,12 +359,12 @@
         <div class="area-grid">
           <span class="area-tag ok">✅ 우리는 누구로 살아갈까 <span class="detail">학교(4월), 사람들(5월)</span></span>
           <span class="area-tag ok">✅ 우리는 어디서 살아갈까 <span class="detail">우리나라(6월)</span></span>
-          <span class="area-tag miss">❌ 우리는 지금 어떻게 살아갈까</span>
-          <span class="area-tag miss">❌ 우리는 무엇을 하며 살아갈까</span>
+          <span class="area-tag na">⏭️ 우리는 지금 어떻게 살아갈까 <span class="detail">2학기(가을) 주제</span></span>
+          <span class="area-tag na">⏭️ 우리는 무엇을 하며 살아갈까 <span class="detail">2학기(겨울) 주제</span></span>
         </div>
       </div>
 
-      <div class="grade-total"><strong>1학년 누락 총계: 7개</strong> (국어 3, 수학 2, 통합 2)</div>
+      <div class="grade-total"><strong>1학년 누락 총계: 1개</strong> (국어 1 — 문법) · <span style="color:var(--gray)">해당없음 6개는 표 참고</span></div>
     </div>
   </div>
 
@@ -320,7 +372,7 @@
   <div class="grade-section">
     <div class="grade-header">
       <h2>2학년</h2>
-      <span class="grade-badge">누락 6개</span>
+      <span class="grade-badge">누락 2개</span>
     </div>
     <div class="grade-body">
 
@@ -332,7 +384,7 @@
           <span class="area-tag ok">✅ 문학 <span class="detail">2단원 (4월)</span></span>
           <span class="area-tag miss">❌ 쓰기</span>
           <span class="area-tag miss">❌ 문법</span>
-          <span class="area-tag miss">❌ 매체</span>
+          <span class="area-tag na">⏭️ 매체 <span class="detail">2-2부터 배정</span></span>
         </div>
       </div>
 
@@ -342,7 +394,7 @@
           <span class="area-tag ok">✅ 수와 연산 <span class="detail">3단원 (5월)</span></span>
           <span class="area-tag ok">✅ 도형과 측정 <span class="detail">4단원 (6월)</span></span>
           <span class="area-tag ok">✅ 자료와 가능성 <span class="detail">5단원 (7월)</span></span>
-          <span class="area-tag miss">❌ 변화와 관계</span>
+          <span class="area-tag na">⏭️ 변화와 관계 <span class="detail">2-2부터 배정</span></span>
         </div>
       </div>
 
@@ -351,12 +403,12 @@
         <div class="area-grid">
           <span class="area-tag ok">✅ 우리는 누구로 살아갈까 <span class="detail">나(4월)</span></span>
           <span class="area-tag ok">✅ 우리는 어디서 살아갈까 <span class="detail">마을(6월), 세계(7월)</span></span>
-          <span class="area-tag miss">❌ 우리는 지금 어떻게 살아갈까</span>
-          <span class="area-tag miss">❌ 우리는 무엇을 하며 살아갈까</span>
+          <span class="area-tag na">⏭️ 우리는 지금 어떻게 살아갈까 <span class="detail">2학기(가을) 주제</span></span>
+          <span class="area-tag na">⏭️ 우리는 무엇을 하며 살아갈까 <span class="detail">2학기(겨울) 주제</span></span>
         </div>
       </div>
 
-      <div class="grade-total"><strong>2학년 누락 총계: 6개</strong> (국어 3, 수학 1, 통합 2)</div>
+      <div class="grade-total"><strong>2학년 누락 총계: 2개</strong> (국어 2 — 쓰기·문법) · <span style="color:var(--gray)">해당없음 4개는 표 참고</span></div>
     </div>
   </div>
 
@@ -364,7 +416,7 @@
   <div class="grade-section">
     <div class="grade-header">
       <h2>3학년</h2>
-      <span class="grade-badge">누락 14개</span>
+      <span class="grade-badge">누락 5개</span>
     </div>
     <div class="grade-body">
 
@@ -376,7 +428,7 @@
           <span class="area-tag ok">✅ 듣기·말하기 <span class="detail">4단원 (5월)</span></span>
           <span class="area-tag miss">❌ 읽기</span>
           <span class="area-tag miss">❌ 쓰기</span>
-          <span class="area-tag miss">❌ 매체</span>
+          <span class="area-tag na">⏭️ 매체 <span class="detail">3-2부터 배정</span></span>
         </div>
       </div>
 
@@ -385,7 +437,7 @@
         <div class="area-grid">
           <span class="area-tag ok">✅ 지리 <span class="detail">지리인식+지속가능한 세계 (3월)</span></span>
           <span class="area-tag ok">✅ 역사 <span class="detail">역사 일반 (5월)</span></span>
-          <span class="area-tag miss">❌ 일반사회</span>
+          <span class="area-tag na">⏭️ 일반사회 <span class="detail">3-2부터 배정</span></span>
         </div>
       </div>
 
@@ -394,8 +446,8 @@
         <div class="area-grid">
           <span class="area-tag ok">✅ 자신과의 관계 <span class="detail">2단원 (4월)</span></span>
           <span class="area-tag ok">✅ 타인과의 관계 <span class="detail">3단원 (5월)</span></span>
-          <span class="area-tag miss">❌ 사회·공동체와의 관계</span>
-          <span class="area-tag miss">❌ 자연과의 관계</span>
+          <span class="area-tag na">⏭️ 사회·공동체와의 관계 <span class="detail">3-2부터 배정</span></span>
+          <span class="area-tag na">⏭️ 자연과의 관계 <span class="detail">3-2부터 배정</span></span>
         </div>
       </div>
 
@@ -404,8 +456,8 @@
         <div class="area-grid">
           <span class="area-tag ok">✅ 도형과 측정 <span class="detail">2단원·5단원 (4월, 6월)</span></span>
           <span class="area-tag ok">✅ 수와 연산 <span class="detail">3단원 (5월)</span></span>
-          <span class="area-tag miss">❌ 변화와 관계</span>
-          <span class="area-tag miss">❌ 자료와 가능성</span>
+          <span class="area-tag na">⏭️ 변화와 관계 <span class="detail">3학년엔 없음(4학년 전용)</span></span>
+          <span class="area-tag na">⏭️ 자료와 가능성 <span class="detail">3-2부터 배정</span></span>
         </div>
       </div>
 
@@ -414,9 +466,9 @@
         <div class="area-grid">
           <span class="area-tag ok">✅ 운동과 에너지 <span class="detail">1단원 힘과 우리 생활 (3월)</span></span>
           <span class="area-tag ok">✅ 생명 <span class="detail">3단원 식물의 생활 (6월)</span></span>
-          <span class="area-tag miss">❌ 물질</span>
-          <span class="area-tag miss">❌ 지구와 우주</span>
-          <span class="area-tag miss">❌ 과학과 사회</span>
+          <span class="area-tag na">⏭️ 물질 <span class="detail">3-2부터 배정</span></span>
+          <span class="area-tag na">⏭️ 지구와 우주 <span class="detail">3-2부터 배정</span></span>
+          <span class="area-tag na">⏭️ 과학과 사회 <span class="detail">3-2부터 배정</span></span>
         </div>
       </div>
 
@@ -455,7 +507,7 @@
         </div>
       </div>
 
-      <div class="grade-total"><strong>3학년 누락 총계: 14개</strong> (국어 3, 사회 1, 도덕 2, 수학 2, 과학 3, 체육 1, 음악 1, 미술 1)</div>
+      <div class="grade-total"><strong>3학년 누락 총계: 5개</strong> (국어 2 — 읽기·쓰기, 체육 1, 음악 1, 미술 1) · <span style="color:var(--gray)">해당없음 9개는 표 참고 (체육·음악·미술은 checklist 미대조, 1차 결과 유지)</span></div>
     </div>
   </div>
 
@@ -463,7 +515,7 @@
   <div class="grade-section">
     <div class="grade-header">
       <h2>4학년</h2>
-      <span class="grade-badge">누락 12개</span>
+      <span class="grade-badge">누락 10개</span>
     </div>
     <div class="grade-body">
 
@@ -494,8 +546,8 @@
         <div class="area-grid">
           <span class="area-tag ok">✅ 자신과의 관계 <span class="detail">1단원 (4월)</span></span>
           <span class="area-tag ok">✅ 타인과의 관계 <span class="detail">3단원 (6월)</span></span>
-          <span class="area-tag miss">❌ 사회·공동체와의 관계</span>
-          <span class="area-tag miss">❌ 자연과의 관계</span>
+          <span class="area-tag na">⏭️ 사회·공동체와의 관계 <span class="detail">4-2부터 배정</span></span>
+          <span class="area-tag na">⏭️ 자연과의 관계 <span class="detail">4-2부터 배정</span></span>
         </div>
       </div>
 
@@ -516,7 +568,7 @@
           <span class="area-tag ok">✅ 물질 <span class="detail">물의 상태 변화 (4월)</span></span>
           <span class="area-tag ok">✅ 지구와 우주 <span class="detail">땅의 변화 (5월)</span></span>
           <span class="area-tag miss">❌ 생명</span>
-          <span class="area-tag miss">❌ 과학과 사회</span>
+          <span class="area-tag na">⏭️ 과학과 사회 <span class="detail">4-2부터 배정</span></span>
         </div>
       </div>
 
@@ -556,7 +608,7 @@
         </div>
       </div>
 
-      <div class="grade-total"><strong>4학년 누락 총계: 12개</strong> (국어 3, 사회 0, 도덕 2, 수학 2, 과학 2, 체육 1, 음악 1, 미술 1, 영어 1)</div>
+      <div class="grade-total"><strong>4학년 누락 총계: 10개</strong> (국어 3, 수학 2, 과학 1 — 생명, 체육 1, 음악 1, 미술 1, 영어 1) · <span style="color:var(--gray)">해당없음 3개는 표 참고 (체육·음악·미술·영어는 checklist 미대조, 1차 결과 유지)</span></div>
     </div>
   </div>
 
@@ -564,7 +616,7 @@
   <div class="grade-section">
     <div class="grade-header">
       <h2>5학년</h2>
-      <span class="grade-badge">누락 15개</span>
+      <span class="grade-badge">누락 11개</span>
     </div>
     <div class="grade-body">
 
@@ -585,8 +637,8 @@
         <div class="area-grid">
           <span class="area-tag ok">✅ 자신과의 관계 <span class="detail">1단원 (3월)</span></span>
           <span class="area-tag ok">✅ 타인과의 관계 <span class="detail">3단원 (6월)</span></span>
-          <span class="area-tag miss">❌ 사회·공동체와의 관계</span>
-          <span class="area-tag miss">❌ 자연과의 관계</span>
+          <span class="area-tag na">⏭️ 사회·공동체와의 관계 <span class="detail">5-2부터 배정</span></span>
+          <span class="area-tag na">⏭️ 자연과의 관계 <span class="detail">5-2부터 배정</span></span>
         </div>
       </div>
 
@@ -595,7 +647,7 @@
         <div class="area-grid">
           <span class="area-tag ok">✅ 지리 <span class="detail">지리인식+자연환경과 인간생활, 2단원 (6월)</span></span>
           <span class="area-tag ok">✅ 일반사회 <span class="detail">법, 3단원 (7월)</span></span>
-          <span class="area-tag miss">❌ 역사</span>
+          <span class="area-tag na">⏭️ 역사 <span class="detail">5-2부터 배정</span></span>
         </div>
       </div>
 
@@ -616,7 +668,7 @@
           <span class="area-tag ok">✅ 생명 <span class="detail">4단원 우리 몸의 구조 (6월)</span></span>
           <span class="area-tag miss">❌ 운동과 에너지</span>
           <span class="area-tag miss">❌ 지구와 우주</span>
-          <span class="area-tag miss">❌ 과학과 사회</span>
+          <span class="area-tag na">⏭️ 과학과 사회 <span class="detail">5-2부터 배정</span></span>
         </div>
       </div>
 
@@ -666,7 +718,7 @@
         </div>
       </div>
 
-      <div class="grade-total"><strong>5학년 누락 총계: 15개</strong> (국어 3, 도덕 2, 사회 1, 수학 1, 과학 3, 체육 1, 실과 2, 음악 1, 미술 1)</div>
+      <div class="grade-total"><strong>5학년 누락 총계: 11개</strong> (국어 3, 수학 1, 과학 2 — 운동과 에너지·지구와 우주, 체육 1, 실과 2, 음악 1, 미술 1) · <span style="color:var(--gray)">해당없음 4개는 표 참고 (체육·실과·음악·미술은 checklist 미대조, 1차 결과 유지)</span></div>
     </div>
   </div>
 
@@ -674,7 +726,7 @@
   <div class="grade-section">
     <div class="grade-header">
       <h2>6학년</h2>
-      <span class="grade-badge">누락 15개</span>
+      <span class="grade-badge">누락 12개</span>
     </div>
     <div class="grade-body">
 
@@ -695,7 +747,7 @@
         <div class="area-grid">
           <span class="area-tag ok">✅ 일반사회 <span class="detail">경제(4월), 정치(5월)</span></span>
           <span class="area-tag ok">✅ 지리 <span class="detail">지리인식 (6월)</span></span>
-          <span class="area-tag miss">❌ 역사</span>
+          <span class="area-tag na">⏭️ 역사 <span class="detail">6학년엔 없음(5-2 전용)</span></span>
         </div>
       </div>
 
@@ -704,8 +756,8 @@
         <div class="area-grid">
           <span class="area-tag ok">✅ 자신과의 관계 <span class="detail">1단원 (3월)</span></span>
           <span class="area-tag ok">✅ 타인과의 관계 <span class="detail">4단원 (7월)</span></span>
-          <span class="area-tag miss">❌ 사회·공동체와의 관계</span>
-          <span class="area-tag miss">❌ 자연과의 관계</span>
+          <span class="area-tag na">⏭️ 사회·공동체와의 관계 <span class="detail">6-2부터 배정</span></span>
+          <span class="area-tag na">⏭️ 자연과의 관계 <span class="detail">6-2부터 배정</span></span>
         </div>
       </div>
 
@@ -726,7 +778,7 @@
           <span class="area-tag ok">✅ 지구와 우주 <span class="detail">4단원 지구의 운동 (6월)</span></span>
           <span class="area-tag miss">❌ 운동과 에너지</span>
           <span class="area-tag miss">❌ 물질</span>
-          <span class="area-tag miss">❌ 과학과 사회</span>
+          <span class="area-tag na">⏭️ 과학과 사회 <span class="detail">6-2부터 배정</span></span>
         </div>
       </div>
 
@@ -776,7 +828,7 @@
         </div>
       </div>
 
-      <div class="grade-total"><strong>6학년 누락 총계: 15개</strong> (국어 3, 사회 1, 도덕 2, 수학 2, 과학 3, 실과 2, 체육 1, 음악 1, 미술 1)</div>
+      <div class="grade-total"><strong>6학년 누락 총계: 12개</strong> (국어 3, 수학 2, 과학 2 — 운동과 에너지·물질, 실과 2, 체육 1, 음악 1, 미술 1) · <span style="color:var(--gray)">해당없음 3개는 표 참고 (실과·체육·음악·미술은 checklist 미대조, 1차 결과 유지)</span></div>
     </div>
   </div>
 
@@ -799,17 +851,17 @@
         <tbody>
           <tr>
             <td>국어</td>
-            <td class="miss-cell">문법·문학·매체</td>
-            <td class="miss-cell">쓰기·문법·매체</td>
-            <td class="miss-cell">읽기·쓰기·매체</td>
+            <td class="miss-cell">문법 <span class="na-cell">(문학·매체는 2학기)</span></td>
+            <td class="miss-cell">쓰기·문법 <span class="na-cell">(매체는 2학기)</span></td>
+            <td class="miss-cell">읽기·쓰기 <span class="na-cell">(매체는 2학기)</span></td>
             <td class="miss-cell">쓰기·문법·문학</td>
             <td class="miss-cell">문법·문학·매체</td>
             <td class="miss-cell">읽기·문학·매체</td>
           </tr>
           <tr>
             <td>통합<br><small>(1~2학년)</small></td>
-            <td class="miss-cell">지금 어떻게·무엇을 하며</td>
-            <td class="miss-cell">지금 어떻게·무엇을 하며</td>
+            <td class="na-cell">⏭️ 지금 어떻게·무엇을 하며 (2학기 주제)</td>
+            <td class="na-cell">⏭️ 지금 어떻게·무엇을 하며 (2학기 주제)</td>
             <td class="ok-cell center">—</td>
             <td class="ok-cell center">—</td>
             <td class="ok-cell center">—</td>
@@ -819,25 +871,25 @@
             <td>사회<br><small>(대영역)</small></td>
             <td class="ok-cell center">—</td>
             <td class="ok-cell center">—</td>
-            <td class="miss-cell">일반사회</td>
+            <td class="na-cell">⏭️ 일반사회 (2학기부터)</td>
             <td class="ok-cell">✅ 없음</td>
-            <td class="miss-cell">역사</td>
-            <td class="miss-cell">역사</td>
+            <td class="na-cell">⏭️ 역사 (5-2부터)</td>
+            <td class="na-cell">⏭️ 역사 (6학년엔 없음, 5-2 전용)</td>
           </tr>
           <tr>
             <td>도덕</td>
             <td class="ok-cell center">—</td>
             <td class="ok-cell center">—</td>
-            <td class="miss-cell">사회·공동체·자연</td>
-            <td class="miss-cell">사회·공동체·자연</td>
-            <td class="miss-cell">사회·공동체·자연</td>
-            <td class="miss-cell">사회·공동체·자연</td>
+            <td class="na-cell">⏭️ 사회·공동체·자연 (2학기부터)</td>
+            <td class="na-cell">⏭️ 사회·공동체·자연 (2학기부터)</td>
+            <td class="na-cell">⏭️ 사회·공동체·자연 (2학기부터)</td>
+            <td class="na-cell">⏭️ 사회·공동체·자연 (2학기부터)</td>
           </tr>
           <tr>
             <td>수학</td>
-            <td class="miss-cell">변화와 관계·자료와 가능성</td>
-            <td class="miss-cell">변화와 관계</td>
-            <td class="miss-cell">변화와 관계·자료와 가능성</td>
+            <td class="na-cell">⏭️ 변화와 관계·자료와 가능성 (2학기/타학년)</td>
+            <td class="na-cell">⏭️ 변화와 관계 (2학기부터)</td>
+            <td class="na-cell">⏭️ 변화와 관계(4학년 전용)·자료와 가능성(2학기부터)</td>
             <td class="miss-cell">수와 연산·자료와 가능성</td>
             <td class="miss-cell">자료와 가능성</td>
             <td class="miss-cell">수와 연산·자료와 가능성</td>
@@ -846,10 +898,10 @@
             <td>과학<br><small>(대영역)</small></td>
             <td class="ok-cell center">—</td>
             <td class="ok-cell center">—</td>
-            <td class="miss-cell">물질·지구와 우주·과학과 사회</td>
-            <td class="miss-cell">생명·과학과 사회</td>
-            <td class="miss-cell">운동과 에너지·지구와 우주·과학과 사회</td>
-            <td class="miss-cell">운동과 에너지·물질·과학과 사회</td>
+            <td class="na-cell">⏭️ 물질·지구와 우주·과학과 사회 (2학기부터)</td>
+            <td class="miss-cell">생명 <span class="na-cell">(과학과 사회는 2학기)</span></td>
+            <td class="miss-cell">운동과 에너지·지구와 우주 <span class="na-cell">(과학과 사회는 2학기)</span></td>
+            <td class="miss-cell">운동과 에너지·물질 <span class="na-cell">(과학과 사회는 2학기)</span></td>
           </tr>
           <tr>
             <td>체육</td>
@@ -897,46 +949,82 @@
             <td class="ok-cell">✅ 없음</td>
           </tr>
           <tr class="total-row">
-            <td>누락 합계</td>
-            <td>7</td>
-            <td>6</td>
-            <td>14</td>
+            <td>누락 합계 (실제)</td>
+            <td>1</td>
+            <td>2</td>
+            <td>5</td>
+            <td>10</td>
+            <td>11</td>
             <td>12</td>
-            <td>15</td>
-            <td>15</td>
           </tr>
         </tbody>
       </table>
     </div>
   </div>
 
-  <!-- ======== 공통 패턴 ======== -->
+  <!-- ======== 구조적 착시 ======== -->
   <div class="summary-card">
-    <h2>전 학년 공통 누락 패턴</h2>
+    <h2>⏭️ "전 학년 공통 누락"처럼 보였지만 — 실제로는 2학기 배정 (구조적 착시)</h2>
+    <p style="font-size:13px; color:var(--gray); margin-bottom:12px;">
+      1차 보고서에서 "전 학년 공통 패턴"으로 잡혔던 항목들입니다. checklist.hwpx 성취기준·단원 연결표로 대조한 결과,
+      아래 항목은 <strong>모든 학년·모든 검정교과서에서 예외 없이 2학기(또는 다른 학년)에만 배정</strong>되어 있어
+      1학기 평가 계획과 비교하면 구조적으로 항상 "누락"처럼 보이는 것으로 확인됐습니다. 학교 책임이 아닙니다.
+    </p>
     <ul class="pattern-list">
       <li>
-        <strong>국어 — 매체 영역</strong>
-        <span>1~6학년 대부분 누락 (4학년 제외)</span>
-      </li>
-      <li>
         <strong>도덕 — 사회·공동체와의 관계 / 자연과의 관계</strong>
-        <span>3~6학년 전 학년 누락</span>
-      </li>
-      <li>
-        <strong>수학 — 자료와 가능성</strong>
-        <span>1·3·4·6학년 누락</span>
+        <span>3~6학년 전 학년, 예외 없이 2학기(3-2·4-2·5-2·6-2)에만 배정. 1학기엔 애초에 없음</span>
       </li>
       <li>
         <strong>과학 — 과학과 사회</strong>
-        <span>3~6학년 전 학년 누락</span>
+        <span>3~6학년 전 학년, 예외 없이 2학기(3-2·4-2·5-2·6-2)에만 배정. 1학기엔 애초에 없음</span>
       </li>
       <li>
-        <strong>음악 — 감상</strong>
-        <span>3~5학년 누락 (6학년은 연주 누락)</span>
+        <strong>통합교과 — 지금 어떻게·무엇을 하며 살아갈까</strong>
+        <span>1~2학년 모두 2학기(가을·겨울) 주제. 1학기(봄·여름)엔 원래 없음</span>
       </li>
       <li>
-        <strong>체육 — 표현</strong>
-        <span>3~5학년 누락 (6학년은 스포츠 누락)</span>
+        <strong>수학 — 변화와 관계 (3학년)</strong>
+        <span>3학년 전체(3-1·3-2)에 성취기준 자체가 없음. 4학년 1학기부터 시작</span>
+      </li>
+      <li>
+        <strong>수학 — 자료와 가능성 (1학년)</strong>
+        <span>1학년 전체에 성취기준 자체가 없음. 2학년부터 시작</span>
+      </li>
+      <li>
+        <strong>사회 — 역사 (6학년)</strong>
+        <span>6학년 전체(6-1·6-2)에 없음. 2022 개정 교육과정에서 한국사 단원이 5학년 2학기로 전량 이동</span>
+      </li>
+      <li>
+        <strong>국어 — 매체 영역</strong>
+        <span>정식 단원(중점 성취기준) 기준으로는 학년별 2학기에만 배정된 경우가 다수 (1학년→1-2, 2학년→2-2, 3학년→3-2)</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ======== 실제 남은 패턴 ======== -->
+  <div class="summary-card">
+    <h2>❌ 재검증 후에도 남는 실제 누락 패턴</h2>
+    <p style="font-size:13px; color:var(--gray); margin-bottom:12px;">
+      아래는 해당 학기 교육과정에 <strong>영역이 실제로 배정돼 있는데도</strong> 학교 1학기 평가 계획에 반영되지 않은,
+      진짜 검토가 필요한 항목입니다.
+    </p>
+    <ul class="pattern-list">
+      <li>
+        <strong>수학 — 수와 연산 / 자료와 가능성</strong>
+        <span>4·6학년 수와 연산, 4·5·6학년 자료와 가능성 — 해당 학기에 단원이 있는데 미평가</span>
+      </li>
+      <li>
+        <strong>과학 — 운동과 에너지 / 물질 / 지구와 우주</strong>
+        <span>5·6학년에서 반복 — 1학기 교육과정엔 있으나 학교 계획에 없음</span>
+      </li>
+      <li>
+        <strong>국어 — 쓰기·문법·문학·읽기</strong>
+        <span>학년별로 상이하나 매 학기 배정된 정식 영역이라 재분류 대상 아님</span>
+      </li>
+      <li>
+        <strong>음악 · 미술 · 체육 · 실과 · 영어</strong>
+        <span>이번 checklist.hwpx에 학기별 연결표가 없어 대조 불가 — 1차 결과 그대로 유지 (후속 확인 필요)</span>
       </li>
     </ul>
   </div>
